@@ -5,8 +5,8 @@
   /* Where forms are delivered. Developer: replace with the owners' address /
      form endpoint (e.g. Formspree, Netlify Forms, or a small serverless mailer). */
   var GL_CONFIG = {
-    recipient: "owners@gldining.com",       // TODO confirm with owners
-    endpoint: null                          // e.g. "https://formspree.io/f/xxxx"
+    recipient: "clairekiesling@gmail.com",       // Temporary email for testing, switch with owner's email
+    endpoint: https://formspree.io/f/xkjbwrow     
   };
   window.GL_CONFIG = GL_CONFIG;
 
