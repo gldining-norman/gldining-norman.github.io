@@ -561,9 +561,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .theme-library .specials b { font-weight: 400; font-size: 1.6rem; }
 .specials span:last-child { font-size: .92rem; opacity: .9; }
 
-.owners { display: grid; grid-template-columns: 320px 1fr; gap: var(--s7); align-items: center; background: var(--parchment); border-radius: var(--r-lg); padding: var(--s5); }
-.owners .pic { border-radius: var(--r-md); overflow: hidden; }
-.owners .pic img { width: 100%; aspect-ratio: 6/5; object-fit: cover; }
+.owners { display: grid; grid-template-columns: 1fr; max-width: 760px; margin-inline: auto; gap: var(--s7); align-items: center; background: var(--parchment); border-radius: var(--r-lg); padding: var(--s5); }
 .owners h2 { font-size: var(--step-4); }
 
 .seg-lg button { min-height: 46px; padding: 10px 20px; font-size: .95rem; }
