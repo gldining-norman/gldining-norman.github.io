@@ -2,7 +2,7 @@
 
 Website for The Library, GL Dining's restaurant in Norman, Oklahoma. MIS 4013 team project.
 
-**Live site:** https://emmaoludwig.github.io/gl-dining/
+**Live site:** https://gldining-norman.github.io/
 
 ## Pages
 
