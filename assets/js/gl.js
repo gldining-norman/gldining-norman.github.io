@@ -6,7 +6,7 @@
      form endpoint (e.g. Formspree, Netlify Forms, or a small serverless mailer). */
   var GL_CONFIG = {
     recipient: "clairekiesling@gmail.com",       // Temporary email for testing, switch with owner's email
-    endpoint: https://formspree.io/f/xkjbwrow     
+    endpoint: "https://formspree.io/f/xkjbwrow"     
   };
   window.GL_CONFIG = GL_CONFIG;
 
