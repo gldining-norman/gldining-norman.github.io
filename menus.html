@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menus · GL Dining</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Kitchen, drinks, and specials menus for The Library in Norman, Oklahoma.">
+<meta name="theme-color" content="#F7F1E7">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IM+Fell+English:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/gl.css">
+</head>
+<body class="theme-library">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="GL Dining home"><span class="mono" aria-hidden="true">GL</span><span class="brand-text"><b>GL Dining</b><small>Norman, Oklahoma</small></span></a>
+    <nav class="main-nav" aria-label="Main"><ul><li><a href="library.html" class="nav-library">The Library</a></li><li><a href="menus.html" class="" aria-current="page">Menus</a></li><li><a href="careers.html" class="">Careers</a></li><li><a href="contact.html" class="">Contact</a></li></ul></nav>
+    <div class="header-actions"><a class="btn btn-call btn-sm" href="tel:+14053667465" aria-label="Call The Library at (405) 366-7465"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a></div>
+    <button class="btn btn-ghost menu-toggle" aria-expanded="false" aria-controls="mobile-nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+  </div>
+</header>
+
+<div class="mnav" id="mobile-nav" hidden role="dialog" aria-modal="true" aria-label="Site menu">
+  <div class="top"><a class="brand" href="index.html"><span class="mono" aria-hidden="true">GL</span><span class="brand-text"><b>GL Dining</b><small>Norman, Oklahoma</small></span></a>
+  <button class="btn btn-ghost mnav-close" aria-label="Close menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <ul><li><a href="library.html" class="nav-library">The Library</a></li><li><a href="menus.html" class="" aria-current="page">Menus</a></li><li><a href="careers.html" class="">Careers</a></li><li><a href="contact.html" class="">Contact</a></li></ul>
+  <div class="calls">
+    <a class="btn btn-block theme-library" href="tel:+14053667465"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call The Library · (405) 366-7465</a>
+  </div>
+</div>
+<main id="main">
+
+<section class="section-tight wrap" data-menus>
+  <div class="section-head" style="margin-bottom:var(--s5)">
+    <div class="stack" style="gap:6px"><p class="eyebrow">The Library menu</p><h1 style="font-size:var(--step-5)">Eat well in Norman.</h1></div>
+  </div>
+  <div class="tabs tabs-inline"><div class="tablist" role="tablist" aria-label="Menu category">
+    <button class="tab" role="tab" id="mt-kitchen" data-cat="kitchen" aria-selected="true">Kitchen</button>
+    <button class="tab" role="tab" id="mt-drinks" data-cat="drinks" aria-selected="false" tabindex="-1">Drinks</button>
+    <button class="tab" role="tab" id="mt-specials" data-cat="specials" aria-selected="false" tabindex="-1">Specials</button>
+  </div></div>
+  <div class="panel" role="tabpanel" id="menu-panel" aria-labelledby="mt-kitchen" tabindex="0">
+    <div class="menu-tools">
+      <span class="sample-note">Sample items and prices. Final menus come from the owners.</span>
+    </div>
+    <p class="sr-only" aria-live="polite" data-menu-live></p>
+    <div class="menu-layout">
+      <div class="menu-main"><div class="menu-grid" data-panel="library-kitchen"><div class="menu-group"><h3>Pizza</h3><div class="menu-item" data-tags=""><span class="name">The Classic</span><span class="price">$14</span><span class="desc">Pepperoni, mozzarella, red sauce.</span></div><div class="menu-item" data-tags=""><span class="name">Margherita</span><span class="price">$13</span><span class="desc">Fresh mozzarella, tomato, basil.</span></div><div class="menu-item" data-tags=""><span class="name">The Stacks</span><span class="price">$16</span><span class="desc">Pepperoni, sausage, peppers, onion, olives.</span></div><div class="menu-item" data-tags=""><span class="name">BBQ Chicken</span><span class="price">$15</span><span class="desc">Smoked chicken, red onion, cilantro.</span></div><div class="menu-item" data-tags=""><span class="name">Build your own</span><span class="price">from $11</span><span class="desc">Pick a sauce and up to four toppings.</span></div></div><div class="menu-group"><h3>Starters</h3><div class="menu-item" data-tags=""><span class="name">Library nachos</span><span class="price">$12</span><span class="desc">Queso, jalapeños, pico, sour cream. Add chicken or brisket.</span></div><div class="menu-item" data-tags=""><span class="name">Wings</span><span class="price">$13</span><span class="desc">Buffalo, BBQ, or lemon pepper.</span></div><div class="menu-item" data-tags=""><span class="name">Queso &amp; chips</span><span class="price">$8</span><span class="desc">House queso, warm tortilla chips.</span></div><div class="menu-item" data-tags=""><span class="name">Sliders</span><span class="price">$12</span><span class="desc">Three beef sliders, cheddar, pickles.</span></div></div><div class="menu-group"><h3>Burgers &amp; sandwiches</h3><div class="menu-item" data-tags=""><span class="name">Library burger</span><span class="price">$14</span><span class="desc">Cheddar, lettuce, tomato, pickles, fries.</span></div><div class="menu-item" data-tags=""><span class="name">Patty melt</span><span class="price">$14</span><span class="desc">Swiss, grilled onion, rye.</span></div><div class="menu-item" data-tags=""><span class="name">Chicken club</span><span class="price">$14</span><span class="desc">Grilled or fried, bacon, avocado.</span></div></div><div class="menu-group"><h3>Salads</h3><div class="menu-item" data-tags=""><span class="name">House</span><span class="price">$8</span><span class="desc">Greens, cucumber, tomato, croutons.</span></div><div class="menu-item" data-tags=""><span class="name">Buffalo chicken</span><span class="price">$13</span><span class="desc">Romaine, celery, blue cheese.</span></div></div></div><div class="menu-grid" data-panel="library-drinks" hidden><div class="menu-group"><h3>On tap</h3><div class="menu-item" data-tags=""><span class="name">Oklahoma rotator</span><span class="price">$6</span><span class="desc">Ask what's pouring from local breweries.</span></div><div class="menu-item" data-tags=""><span class="name">Domestic draft</span><span class="price">$4</span><span class="desc">Light lagers, ice cold.</span></div><div class="menu-item" data-tags=""><span class="name">Pitchers</span><span class="price">$14</span><span class="desc">Any domestic draft.</span></div></div><div class="menu-group"><h3>Cocktails</h3><div class="menu-item" data-tags=""><span class="name">Late Fee</span><span class="price">$9</span><span class="desc">Bourbon, honey, lemon.</span></div><div class="menu-item" data-tags=""><span class="name">Overdue margarita</span><span class="price">$8</span><span class="desc">Tequila, lime, agave, salt.</span></div><div class="menu-item" data-tags=""><span class="name">Bookmark mule</span><span class="price">$8</span><span class="desc">Vodka, ginger beer, lime.</span></div></div><div class="menu-group"><h3>Wine, seltzer &amp; zero proof</h3><div class="menu-item" data-tags=""><span class="name">House red or white</span><span class="price">$7</span><span class="desc">By the glass.</span></div><div class="menu-item" data-tags=""><span class="name">Hard seltzers</span><span class="price">$5</span><span class="desc">Rotating flavors.</span></div><div class="menu-item" data-tags=""><span class="name">Fountain drinks &amp; tea</span><span class="price">$3</span><span class="desc">Free refills.</span></div></div></div><div class="menu-grid" data-panel="library-specials" hidden><div class="menu-group"><h3>Happy hour · 3–6pm</h3><div class="menu-item" data-tags=""><span class="name">$2 off draft beer</span><span class="price"></span><span class="desc">Pints and pitchers.</span></div><div class="menu-item" data-tags=""><span class="name">$5 house wine and wells</span><span class="price"></span><span class="desc">Any well spirit with one mixer.</span></div><div class="menu-item" data-tags=""><span class="name">Half-price starters</span><span class="price"></span><span class="desc">Nachos, queso &amp; chips, and sliders.</span></div></div><div class="menu-group"><h3>Sunday half-price pizza</h3><div class="menu-item" data-tags=""><span class="name">Any pizza, half price</span><span class="price"></span><span class="desc">Sundays, dine-in only, with the purchase of a drink. One discount per pizza.</span></div></div></div><p class="notice" data-fine data-for="specials"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>The fine print</b>Happy hour prices apply to orders placed between 3:00pm and 6:00pm, for dine-in guests only. One discount per item. Specials can't be combined with other offers or used on to-go orders.</span></p></div>
+      <aside class="menu-aside">
+        
+        <div class="notice warm" data-for-r="library"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div><b>Food allergies?</b>Our kitchen handles every major allergen, including wheat, dairy, eggs, peanuts, tree nuts, soy, and shellfish. Call us before you visit and tell us what you need.</div></div>
+        <div class="notice"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><div><b>To-go orders</b>Call to order, then pick up and pay at the restaurant. We don't use delivery apps.</div></div>
+        <a class="btn btn-block" href="tel:+14053667465"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call The Library · (405) 366-7465</span></a>
+        
+        <div class="pic-rounded" data-for-r="library"><img src="assets/img/library-pizza.jpg" alt="A pizza from The Library" loading="lazy"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="mono" aria-hidden="true">GL</span><span class="brand-text"><b>GL Dining</b><small>Norman, Oklahoma</small></span></a>
+        <p class="foot-note">Locally owned by Norman neighbors. Norman's living room since day one.</p>
+      </div>
+      <div>
+        <h3 class="lib">The Library</h3>
+        <address><span>607 W Boyd St</span><span>Norman, OK 73069</span><a href="tel:+14053667465">(405) 366-7465</a><span>Daily 11am–midnight</span></address>
+      </div>
+      <div>
+        <h3>Quick links</h3>
+        <ul><li><a href="menus.html">Menus</a></li><li><a href="careers.html">Careers</a></li><li><a href="index.html#owners">About the owners</a></li><li><a href="contact.html#message">Leave a review</a></li><li><a href="https://www.facebook.com/LibraryOK" target="_blank" rel="noopener">The Library on Facebook</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© <span data-year>2026</span> GL Dining · Norman, Oklahoma</span><span>To-go orders by phone only · No third-party delivery or reservations</span><a href="style-guide.html">Design system</a></div>
+  </div>
+</footer>
+<script src="assets/js/gl.js" defer></script>
+<nav class="action-bar" aria-label="Quick actions">
+  <a class="primary" href="tel:+14053667465"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=607+W+Boyd+St+Norman+OK+73069" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Directions</a>
+  <a href="menus.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Menus</a>
+</nav>
+</body>
+</html>
