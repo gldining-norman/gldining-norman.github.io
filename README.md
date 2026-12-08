@@ -27,7 +27,8 @@ Plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages.
 ## Notes
 
 - Blu closed in late 2026, so all Blu content was removed.
-- Forms validate but don't send yet. Set `GL_CONFIG.endpoint` in `assets/js/gl.js` to a form service such as Formspree.
+- Forms send through Formspree (`GL_CONFIG.endpoint` in `assets/js/gl.js`).
+- Hours live in one place, `HOURS` in `assets/js/gl.js`; every "Today …" hours dropdown on the site reads from it.
 - Menu items and prices are samples until the owners send the final menu.
 
 ## Team

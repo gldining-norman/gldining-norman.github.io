@@ -38,6 +38,43 @@
       el.textContent = "Closed · opens " + fmt(opensAt) + (now.hour < today[0] ? " today" : " tomorrow");
     }
   });
+  /* "Today 11am–Midnight" with the full week on hover (laptop) or tap (phone).
+     Markup: <span class="hours-pop [hours-up]" data-hours="library" [data-hours-style="pill"]></span> */
+  var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  function fmtCap(h) { if (h === 24 || h === 0) return "Midnight"; if (h === 12) return "Noon"; var ap = h >= 12 ? "pm" : "am"; return (h % 12 || 12) + ap; }
+  function rangeText(r) { return r ? fmtCap(r[0]) + "–" + fmtCap(r[1]) : "Closed"; }
+  var chevron = '<svg class="ico hours-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var openPops = [];
+  function closePop(pop) { pop.classList.remove("is-open"); pop.querySelector(".hours-btn").setAttribute("aria-expanded", "false"); }
+  $$("[data-hours]").forEach(function (pop, idx) {
+    var key = pop.getAttribute("data-hours"), week = HOURS[key]; if (!week) return;
+    var now = normanNow(), today = week[now.day];
+    var open = today && now.hour >= today[0] && now.hour < today[1];
+    var pill = pop.getAttribute("data-hours-style") === "pill";
+    var id = "hours-list-" + idx;
+    var rows = "";
+    for (var d = 0; d < 7; d++) {
+      rows += '<tr' + (d === now.day ? ' class="today"' : "") + '><th scope="row">' + DAY_NAMES[d] + (d === now.day ? ' <span class="today-tag">Today</span>' : "") + "</th><td>" + rangeText(week[d]) + "</td></tr>";
+    }
+    pop.innerHTML =
+      '<button type="button" class="hours-btn' + (pill ? " status " + (open ? "open" : "closed") : "") + '" aria-expanded="false" aria-controls="' + id + '">' +
+      '<span class="sr-only">' + (open ? "Open now. " : "Closed now. ") + "</span>" +
+      "Today " + rangeText(today) + chevron + "</button>" +
+      '<div class="hours-list" id="' + id + '" role="group" aria-label="Hours for every day"><table><tbody>' + rows + "</tbody></table></div>";
+    var btn = pop.querySelector(".hours-btn");
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var willOpen = !pop.classList.contains("is-open");
+      openPops.forEach(closePop);
+      if (willOpen) { pop.classList.add("is-open"); btn.setAttribute("aria-expanded", "true"); }
+    });
+    openPops.push(pop);
+  });
+  if (openPops.length) {
+    document.addEventListener("click", function (e) { openPops.forEach(function (p) { if (!p.contains(e.target)) closePop(p); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") openPops.forEach(function (p) { if (p.classList.contains("is-open")) { closePop(p); p.querySelector(".hours-btn").focus(); } }); });
+  }
+
   $$(".hours[data-today]").forEach(function (t) {
     var d = normanNow().day; var row = $('tr[data-day="' + d + '"]', t); if (row) row.classList.add("today");
   });
@@ -272,7 +309,12 @@
 
   /* ---------- Contact: show rating when topic is a review ---------- */
   var topic = $("[data-topic]");
-  if (topic) { var rf = $("#rating-field"); topic.addEventListener("change", function () { rf.hidden = topic.value !== "review"; }); }
+  if (topic) {
+    var rf = $("#rating-field");
+    topic.addEventListener("change", function () { rf.hidden = topic.value !== "review"; });
+    // "Leave us a review" links arrive as contact.html?topic=review#message
+    if (/[?&]topic=review\b/.test(location.search)) { topic.value = "review"; rf.hidden = false; }
+  }
 
   /* Footer year */
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
