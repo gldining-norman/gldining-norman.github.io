@@ -79,6 +79,32 @@
     var d = normanNow().day; var row = $('tr[data-day="' + d + '"]', t); if (row) row.classList.add("today");
   });
 
+  /* ---------- Campus map: aerial view + walking route to The Library ---------- */
+  var mapEl = document.getElementById("campus-map");
+  if (mapEl && window.L) {
+    // Walking route, Bizzell Library → north on Elm Ave → west on Boyd St → 607 W Boyd St
+    // (from OpenStreetMap walking directions). Points are [lat, lng].
+    var ROUTE = [[35.207683,-97.44556],[35.207684,-97.446076],[35.207474,-97.44608],[35.207476,-97.44652],[35.207847,-97.446524],[35.208098,-97.446531],[35.2081,-97.446792],[35.208289,-97.447033],[35.20869,-97.447542],[35.208953,-97.447516],[35.209102,-97.447696],[35.209151,-97.447815],[35.20956,-97.447808],[35.209727,-97.447812],[35.210489,-97.447802],[35.210491,-97.447864],[35.210946,-97.447867],[35.211145,-97.447894],[35.211134,-97.449011],[35.211136,-97.449479],[35.211261,-97.449479]];
+    var LIB = ROUTE[ROUTE.length - 1], START = ROUTE[0];
+    var touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    var map = L.map(mapEl, { scrollWheelZoom: false, dragging: !touch, tap: false, zoomControl: false, attributionControl: true });
+    L.control.zoom({ position: "topright" }).addTo(map);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19, attribution: "Imagery © Esri, Maxar, Earthstar Geographics"
+    }).addTo(map);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, opacity: .55 }).addTo(map);
+    // Bold route: dark casing under a bright line so it reads on the photo
+    L.polyline(ROUTE, { color: "#2B1D14", weight: 12, opacity: .75, lineJoin: "round", lineCap: "round", interactive: false }).addTo(map);
+    L.polyline(ROUTE, { color: "#F2B544", weight: 7, opacity: 1, lineJoin: "round", lineCap: "round", interactive: false }).addTo(map);
+    function label(latlng, html, cls, anchor) {
+      return L.marker(latlng, { interactive: false, keyboard: false, icon: L.divIcon({ className: "map-label " + cls, html: html, iconSize: null, iconAnchor: anchor || [0, 0] }) }).addTo(map);
+    }
+    label(LIB, '<span class="pin-dot"></span><span class="pin-txt"><b>The Library</b>607 W Boyd St</span>', "map-lib");
+    label(START, '<span class="pin-dot"></span><span class="pin-txt"><b>Bizzell Library</b>OU campus</span>', "map-start");
+    if (mapEl.offsetWidth > 520) label([35.2059, -97.4425], '<span class="pin-txt">Memorial Stadium</span>', "map-place");
+    map.fitBounds(L.latLngBounds(ROUTE).extend([35.2059, -97.4425]), { padding: [36, 36] });
+  }
+
   /* ---------- Photo slideshow (home hub) ---------- */
   var groups = $$(".slides");
   if (groups.length) {

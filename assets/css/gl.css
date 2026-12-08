@@ -783,3 +783,68 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* let the hours list spill out of the Library facts card */
 .facts-bar { overflow: visible; }
 .facts-bar .hours-list { font-weight: 400; }
+
+/* ---------- Home: title, campus map + OU photos, closing line ---------- */
+.hub-title h1.place-title { font-size: clamp(2.1rem, 1.4rem + 3vw, 3.6rem); font-weight: 700; letter-spacing: -.01em; line-height: 1.05; }
+.place-title-city { color: var(--lamplight-ink); }
+
+.campus { padding-block: var(--s6) var(--s5); }
+.campus-head { max-width: 640px; display: grid; gap: var(--s2); margin-bottom: var(--s5); }
+.campus-head h2 { font-size: var(--step-4); }
+.campus-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--s4); align-items: stretch; }
+.campus-map-wrap { margin: 0; display: grid; grid-template-rows: 1fr auto; gap: var(--s3); }
+.campus-map { min-height: 440px; border-radius: var(--r-lg); overflow: hidden; background: #3b4a3a; box-shadow: var(--shadow); z-index: 0; }
+.campus-map-cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.walk-chip { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .92rem; background: var(--parchment); padding: 6px 12px; border-radius: var(--r-pill); }
+.walk-chip .ico { width: 18px; height: 18px; color: var(--lamplight-ink); }
+.campus-photos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.campus-photos figure { position: relative; margin: 0; border-radius: var(--r-md); overflow: hidden; min-height: 150px; background: var(--parchment); }
+.campus-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.campus-photos figcaption { position: absolute; left: 8px; bottom: 8px; background: rgba(20,12,6,.66); color: #fff; font-size: .78rem; font-weight: 600; padding: 3px 9px; border-radius: var(--r-pill); }
+.photo-credit { margin-top: var(--s3); font-size: .75rem; color: var(--muted); }
+.photo-credit a { color: inherit; }
+
+/* map labels (Leaflet divIcons) */
+.map-label { background: none; border: 0; }
+.map-label .pin-txt { position: absolute; white-space: nowrap; font: 600 .78rem/1.2 var(--font-body); color: #fff; background: rgba(20,12,6,.78); padding: 4px 8px; border-radius: 8px; }
+.map-label .pin-txt b { display: block; font-size: .9rem; }
+.map-label .pin-dot { position: absolute; width: 16px; height: 16px; left: -8px; top: -8px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+.map-lib .pin-dot { width: 22px; height: 22px; left: -11px; top: -11px; background: var(--leather); }
+.map-lib .pin-txt { left: -8px; bottom: 16px; transform: translateX(-80%); background: var(--leather); font-family: var(--font-body); }
+.map-lib .pin-txt b { font-family: var(--font-library); font-weight: 400; font-size: 1.15rem; }
+.map-start .pin-dot { background: #F2B544; }
+.map-start .pin-txt { left: 14px; top: -6px; }
+.map-place .pin-txt { transform: translate(-50%, -50%); background: rgba(20,12,6,.55); font-weight: 600; }
+.campus-map .leaflet-control-attribution { font-size: 10px; }
+
+.closing { padding-block: var(--s5) 0; }
+.closing-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4); background: var(--oak); color: var(--linen); border-radius: var(--r-lg); padding: var(--s6); }
+.closing-line { font-family: var(--font-library); font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem); line-height: 1.1; margin: 0; max-width: 18ch; }
+
+/* ---------- Library page: rotating hero photos ---------- */
+.r-hero .pic-slides { position: relative; }
+.pic-slides .slides { position: absolute; inset: 0; height: auto; }
+.pic-slides .slide::after { display: none; }
+.pic-pause { position: absolute; right: 10px; bottom: 10px; z-index: 3; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(20,12,6,.6); color: #fff; cursor: pointer; }
+.pic-pause .ico { width: 16px; height: 16px; }
+
+@media (max-width: 860px) {
+  .campus-grid { grid-template-columns: 1fr; }
+  .campus-map { min-height: 340px; }
+  .campus-photos figure { min-height: 0; aspect-ratio: 4 / 3; }
+  .closing-band { padding: var(--s5); }
+}
+
+/* ---------- Design system page lock ---------- */
+.sg-gate { display: none; }
+.sg-locked .sg-gate { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; padding: 24px; background: var(--linen); }
+.sg-locked body > :not(.sg-gate):not(script) { display: none !important; }
+.sg-gate-card { width: min(420px, 100%); display: grid; gap: var(--s4); justify-items: start; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s6); box-shadow: var(--shadow); }
+.sg-gate-card h1 { font-size: var(--step-3); }
+.sg-gate-card p { color: var(--muted); }
+.sg-gate-card .field { width: 100%; }
+.map-lib .pin-txt { transform: none; left: 16px; bottom: 6px; }
+@media (max-width: 560px) {
+  .hub-title h1.place-title .sep { display: none; }
+  .hub-title h1.place-title .place-title-city { display: block; }
+}

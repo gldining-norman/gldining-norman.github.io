@@ -21,6 +21,7 @@ Website for The Library, GL Dining's restaurant in Norman, Oklahoma. MIS 4013 te
 - `assets/css/fonts.css`: self-hosted web fonts
 - `assets/js/gl.js`: hours and open-now status, photo slideshow, menu tabs, form validation, job application steps
 - `assets/img/`, `assets/fonts/`: images and fonts
+- `assets/vendor/leaflet/`: Leaflet 1.9.4 for the campus map on Home (aerial tiles from Esri World Imagery)
 
 Plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages.
 
@@ -29,6 +30,8 @@ Plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages.
 - Blu closed in late 2026, so all Blu content was removed.
 - Forms send through Formspree (`GL_CONFIG.endpoint` in `assets/js/gl.js`).
 - Hours live in one place, `HOURS` in `assets/js/gl.js`; every "Today …" hours dropdown on the site reads from it.
+- The design system page (`style-guide.html`) asks for the team password. It's a simple in-browser lock, not real security.
+- Three OU photos on Home load from Wikimedia Commons (CC BY-SA 4.0, Michael Barera). Keep the credit line under the campus section.
 - Menu items and prices are samples until the owners send the final menu.
 
 ## Team

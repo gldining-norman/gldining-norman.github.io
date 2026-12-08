@@ -11,8 +11,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IM+Fell+English:ital@0;1&display=swap">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/gl.css">
+<meta name="robots" content="noindex, nofollow">
+<script>
+  /* Team-only lock. Runs before the page paints so nothing shows until the password is entered. */
+  (function () { var d = document.documentElement; d.classList.add("sg-locked"); try { if (sessionStorage.getItem("gl-sg-unlocked") === "yes") d.classList.remove("sg-locked"); } catch (e) {} })();
+</script>
 </head>
 <body class="theme-gl">
+<div class="sg-gate" role="dialog" aria-modal="true" aria-labelledby="sg-gate-h">
+  <form class="sg-gate-card" id="sg-gate-form" novalidate>
+    <span class="mono" aria-hidden="true">GL</span>
+    <h1 id="sg-gate-h">Design system</h1>
+    <p>This page is for the GL Dining team. Enter the password to continue.</p>
+    <div class="field" id="sg-gate-field"><label for="sg-pw">Password</label><input class="input" id="sg-pw" name="pw" type="password" autocomplete="current-password" required><span class="error" id="sg-gate-err">That password didn't work. Try again.</span></div>
+    <button class="btn btn-block" type="submit">Unlock</button>
+    <a class="text-link" href="index.html">← Back to GL Dining</a>
+  </form>
+</div>
+<script>
+  (function () {
+    var HASH = "1a63bc0a1d4069cb0c666420a71bdb24b8dadcaff39ac1a4913b09138623e4ea"; // SHA-256 of the password
+    var root = document.documentElement, form = document.getElementById("sg-gate-form"), pw = document.getElementById("sg-pw"), field = document.getElementById("sg-gate-field");
+    if (root.classList.contains("sg-locked")) setTimeout(function () { pw.focus(); }, 0);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw.value)).then(function (buf) {
+        var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+        if (hex === HASH) {
+          try { sessionStorage.setItem("gl-sg-unlocked", "yes"); } catch (err) {}
+          root.classList.remove("sg-locked"); window.scrollTo(0, 0);
+          var h = document.querySelector(".sg-hero h1"); if (h) { h.tabIndex = -1; h.focus(); }
+        } else { field.classList.add("has-error"); pw.setAttribute("aria-invalid", "true"); pw.select(); }
+      });
+    });
+    pw.addEventListener("input", function () { field.classList.remove("has-error"); pw.removeAttribute("aria-invalid"); });
+  })();
+</script>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -39,7 +73,7 @@
     <h1>GL Dining design system</h1>
     <p class="lead">The visual and interaction standards for the GL Dining website: one umbrella brand for its restaurant, The Library. Every page in the prototype is built from the tokens and components on this page.</p>
     <nav class="sg-toc" aria-label="On this page">
-      <a href="#brand">Brand</a><a href="#color">Color</a><a href="#type">Typography</a><a href="#space">Layout &amp; spacing</a><a href="#components">Components</a><a href="#imagery">Imagery</a><a href="#voice">Voice</a><a href="#ux">UX principles</a><a href="#map">Site map &amp; flows</a><a href="#lineage">Design lineage</a><a href="#handoff">Developer handoff</a>
+      <a href="#brand">Brand</a><a href="#color">Color</a><a href="#type">Typography</a><a href="#space">Layout &amp; spacing</a><a href="#components">Components</a><a href="#imagery">Imagery</a><a href="#voice">Voice</a><a href="#ux">UX principles</a><a href="#map">Site map &amp; flows</a><a href="#lineage">Design lineage</a><a href="#handoff">Developer handoff</a><a href="#changes">What changed</a>
     </nav>
   </div>
 </section>
@@ -139,27 +173,37 @@
   <div class="demo">
     <div class="cards">
       <a class="card card-link" href="#components"><div class="pic"><img src="assets/img/library-pizza.jpg" alt="Library pizza"></div><div class="body"><h3>Feature card</h3><p>Photo, title, one line, and a link. Whole card is clickable.</p><span class="go">Action <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-      <a class="tile blue" href="#components"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg><h3>Tile</h3><p>Short promo on the home page. Blue, oak, or parchment.</p><span class="go">Action →</span></a>
-      <div class="loc theme-library"><h2 style="font-size:1.6rem">Location card</h2><dl><dt>Phone</dt><dd>(405) 366-7465</dd><dt>Hours</dt><dd>Daily 11am–midnight</dd></dl></div>
+      <a class="tile blue" href="#components"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg><h3>Tile</h3><p>Short promo on the home page. Four in a row on desktop: menu, big groups, leave a review, now hiring.</p><span class="go">Action →</span></a>
+      <div class="loc theme-library"><h2 style="font-size:1.6rem">Location card</h2><dl><dt>Phone</dt><dd>(405) 366-7465</dd><dt>Hours</dt><dd><span class="hours-pop" data-hours="library"><span class="hours-today">Today 11am–Midnight</span></span></dd></dl></div>
     </div>
     <div class="facts-bar" style="margin-top:0">
-      <div><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hours</span><span class="v">Daily 11am–midnight</span><span class="status open">Open now · until midnight</span></div>
+      <div><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hours</span><span class="v"><span class="hours-pop" data-hours="library"><span class="hours-today">Today 11am–Midnight</span></span></span><span class="status open">Open now · until midnight</span></div>
       <div><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Find us</span><span class="v">607 W Boyd St</span><a href="#components">Get directions</a></div>
       <div><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</span><span class="v num">(405) 366-7465</span><a href="#components">Tap to call</a></div>
       <div><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>To-go</span><span class="v">Call to order. Pay at pickup.</span></div>
     </div>
-    <div class="specials theme-library"><div><span class="k">Specials band</span><b>3–6pm</b><span>Three facts, one line each</span></div><div><span class="k">Hours</span><b>Daily 11am</b><span>Open until midnight</span></div><div><span class="k">To-go</span><b>Call to order</b><span>Pick up and pay in person</span></div></div>
+    <div class="specials theme-library"><div><span class="k">Specials band</span><b>3–6pm</b><span>Three facts, one line each</span></div><div><span class="k">Hours</span><b>Today 11am</b><span>Open until midnight</span></div><div><span class="k">To-go</span><b>Call to order</b><span>Pick up and pay in person</span></div></div>
     <div class="cta-band"><div class="stack" style="gap:6px"><h2>Call-to-action band</h2><p>Closes a page with one next step.</p></div><a class="btn btn-light" href="#components">Primary action <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="menu-group" style="max-width:520px"><h3>Menu group</h3><div class="menu-item" data-tags="gf v vg"><span class="name">Blistered shishitos<abbr class="tag gf" title="Gluten-free">GF</abbr><abbr class="tag v" title="Vegetarian">V</abbr><abbr class="tag vg" title="Vegan">VG</abbr></span><span class="price">$9</span><span class="desc">Sea salt, lemon.</span></div><div class="menu-item" data-tags=""><span class="name">Fig &amp; prosciutto</span><span class="price">$15</span><span class="desc">Goat cheese, arugula, balsamic.</span></div></div>
     <div class="row"><abbr class="tag gf" title="Gluten-free">GF</abbr> Gluten-free <abbr class="tag v" title="Vegetarian">V</abbr> Vegetarian <abbr class="tag vg" title="Vegan">VG</abbr> Vegan <span class="status open">Open now · until midnight</span><span class="status closed">Closed · opens 11am tomorrow</span><span class="pill">No room fee</span></div>
   </div>
 
+  <h3>Hours: today + full week</h3>
+  <div class="demo">
+    <div class="row" style="align-items:flex-start;gap:var(--s6)">
+      <div class="stack" style="gap:6px"><span class="label">Plain (footer, Contact, Library facts bar)</span><span class="hours-pop" data-hours="library"><span class="hours-today">Today 11am–Midnight</span></span></div>
+      <div class="stack dark-demo" style="gap:6px;color:#fff"><span class="label" style="color:#fff">Pill (home photo panel)</span><span class="hours-pop" data-hours="library" data-hours-style="pill"><span class="hours-today">Today 11am–Midnight</span></span></div>
+    </div>
+    <p class="hint">Shows only today's hours, never "Daily." On a laptop, hovering shows every day of the week with today highlighted; on a phone, one tap opens the list and a tap anywhere else closes it. Esc closes it too. The pill version also shows a green or red dot for open or closed. Add <code>hours-up</code> to open the list upward (used where the list would be cut off at the bottom of a panel). All hours come from <code>HOURS</code> in <code>gl.js</code>.</p>
+  </div>
+
   <h3>Split-screen hub &amp; deal cards</h3>
   <div class="demo">
     <div class="hub" style="padding:0"><div class="hub-grid">
-      <article class="hub-panel theme-library" style="min-height:340px"><div class="slides hub-slides"><div class="slide is-active"><img src="assets/img/library-porch.jpg" alt="The Library porch"></div></div><div class="hub-copy"><p class="eyebrow">Bar &amp; grill</p><h2 class="wm-lib">The Library</h2><div class="row"><a class="btn btn-light btn-sm" href="#components">Visit</a><a class="btn btn-outline-light btn-sm" href="#components">Call</a></div></div></article>
+      <article class="hub-panel theme-library" style="min-height:340px"><div class="slides hub-slides"><div class="slide is-active"><img src="assets/img/library-porch.jpg" alt="The Library porch"></div></div><div class="hub-copy"><div class="lib-lockup"><h2 class="wm-lib"><span class="wm-the">The</span>Library<span class="wm-est" aria-label="established 1920"><span aria-hidden="true">Est.</span><span aria-hidden="true">1920</span></span></h2><p class="lockup-sub">Bar &amp; Grill</p></div><div class="row"><a class="btn btn-light btn-sm" href="#components">Visit</a><a class="btn btn-outline-light btn-sm" href="#components">Call</a></div></div></article>
     </div></div>
-    <p class="hint">Hub panel: photos rotate every 6 seconds behind a tinted gradient in The Library's color, with a pause button. On phones the panels stack.</p>
+    <p class="hint">Hub panel: photos rotate every 6 seconds behind a tinted gradient in The Library's color, with a pause button. The wordmark copies the sign on the building: a small italic "The," "Library" in IM Fell English, "Est. 1920" stacked between two thin rules, and "BAR &amp; GRILL" in spaced capitals underneath. No other tagline sits on the photos.</p>
+    <p class="hint"><b>Rotating photo frame (Library page hero):</b> the same 6-second crossfade inside a rounded 16:10 frame, with no tint and a small round pause button in the corner. Uses porch, interior, pizza, and patio photos.</p>
     <div class="deals">
       <article class="deal theme-library"><h3>Happy hour</h3><dl><dt>When</dt><dd>3:00–6:00pm</dd><dt>Where</dt><dd>Dine-in only</dd><dt>Terms</dt><dd>One discount per item</dd></dl><a class="btn btn-sm btn-secondary" href="#components">See menu</a></article>
       <div class="stack"><p class="hint">Deal card: fixed When / Where / Price / Includes / Terms fields, so every special is worded exactly and the same way every time.</p><p class="theme-library"><span class="eyebrow">A Norman original</span></p><p class="hint">Library chapter label: italic serif between two short rules.</p></div>
@@ -194,13 +238,31 @@
     <div class="row"><button class="btn btn-secondary btn-sm" type="button" data-copy="(405) 360-4258"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>Show a toast</button><span class="hint">Toasts confirm small actions like copying a phone number.</span></div>
     <div class="faq" style="max-width:640px"><details open><summary>Accordion (FAQ)</summary><div><p>Questions stay collapsed so the page stays short. One click opens the answer.</p></div></details><details><summary>Can we bring our own dessert?</summary><div><p>Yes, from a commercial bakery and in a container.</p></div></details></div>
   </div>
+
+  <h3>Campus map &amp; OU photos (home)</h3>
+  <div class="demo">
+    <div class="campus-grid" style="grid-template-columns:1.35fr 1fr">
+      <div class="stack"><div class="shape" style="min-height:200px;display:grid;place-items:center;background:#3b4a3a;color:#fff;border-radius:20px;border:0">Aerial map (live on Home)</div><span class="walk-chip"><span>Bizzell Library to The Library · 0.5 mi · about 10 min</span></span></div>
+      <div class="campus-photos"><figure><img src="assets/img/ou-campus.jpg" alt="Seed Sower statue on OU's campus"><figcaption>The Seed Sower</figcaption></figure><figure style="background:var(--parchment)"></figure></div>
+    </div>
+    <ul class="checklist"><li>Aerial (satellite) map of campus with one bold route line: a bright amber line (<code>#F2B544</code>, 7px) over a dark oak casing (12px) so it reads on any photo.</li><li>Labels: a leather pin and IM Fell name for The Library, an amber dot for the start (Bizzell Library), and a light label for Memorial Stadium.</li><li>Map doesn't zoom on scroll and can't be dragged on phones, so the page still scrolls normally. The walk distance and a Walking directions link sit under the map in text.</li><li>Four OU photos in a 2×2 grid next to the map, each with a short caption chip. Photo credits sit in fine print under the section.</li></ul>
+  </div>
+
+  <h3>Closing line</h3>
+  <div class="demo">
+    <div class="closing-band"><p class="closing-line">A Norman favorite. One local family.</p><a class="btn btn-light" href="#components">Visit The Library</a></div>
+    <p class="hint">Ends the home page with the group's tagline in IM Fell English on oak and one button. Used once, right above the footer.</p>
+  </div>
 </section>
 
 <section id="imagery" class="sg-sec">
   <h2>Imagery</h2>
   <p class="lead">Real GL Dining photos come first. Warm, natural light, real guests, and the buildings themselves. Illustrated placeholders mark the shots we still need and carry a "Placeholder" tag so nobody mistakes them for final art.</p>
   <h3>Photos in use</h3>
-  <div class="img-grid"><figure><img src="assets/img/library-porch.jpg" alt="Library porch"><figcaption><b>library-porch.jpg</b>Home, Library hero</figcaption></figure><figure><img src="assets/img/library-interior.jpg" alt="Library interior"><figcaption><b>library-interior.jpg</b>Library, Careers</figcaption></figure><figure><img src="assets/img/library-pizza.jpg" alt="Library pizza"><figcaption><b>library-pizza.jpg</b>Library, Menus</figcaption></figure><figure><img src="assets/img/norman-main-street.jpg" alt="Downtown Norman"><figcaption><b>norman-main-street.jpg</b>Home hero, Contact</figcaption></figure><figure><img src="assets/img/ou-campus.jpg" alt="OU campus"><figcaption><b>ou-campus.jpg</b>Home hero</figcaption></figure></div>
+  <div class="img-grid"><figure><img src="assets/img/library-porch.jpg" alt="Library porch"><figcaption><b>library-porch.jpg</b>Home slideshow, Library hero slideshow</figcaption></figure><figure><img src="assets/img/library-interior.jpg" alt="Library interior"><figcaption><b>library-interior.jpg</b>Home and Library slideshows, Careers</figcaption></figure><figure><img src="assets/img/library-pizza.jpg" alt="Library pizza"><figcaption><b>library-pizza.jpg</b>Home and Library slideshows, Library card</figcaption></figure><figure><img src="assets/img/norman-main-street.jpg" alt="Downtown Norman"><figcaption><b>norman-main-street.jpg</b>Contact</figcaption></figure><figure><img src="assets/img/ou-campus.jpg" alt="OU campus"><figcaption><b>ou-campus.jpg</b>Home, campus photos</figcaption></figure><figure><img src="assets/img/library-group.jpg" alt="Library patio"><figcaption><b>library-group.jpg</b>Library card and hero slideshow</figcaption></figure></div>
+  <h3>OU campus photos (Wikimedia Commons)</h3>
+  <p class="hint">Three campus photos on Home load from Wikimedia Commons under CC BY-SA 4.0 (photographer: Michael Barera). The license requires the credit line under the campus section, so keep it if these photos stay. To use the team's own OU photos instead, add them to <code>assets/img/</code> and swap the <code>src</code>.</p>
+  <ul class="checklist"><li>Bizzell Memorial Library across the South Oval</li><li>South Oval gate towers</li><li>South Oval lawn</li></ul>
   <h3>Still needed (placeholders)</h3>
   <div class="img-grid ph-grid"><figure class="ph"><img src="assets/img/community-table.svg" alt="Big group at The Library"><figcaption><b>Big group at The Library</b>community-table.svg</figcaption></figure></div>
   <ul class="checklist"><li>Crop heroes to 16:10 and cards to 4:3. Keep faces and signs away from edges.</li><li>Export at 1600px wide, JPEG quality 80, under 400 KB each.</li><li>Every image needs alt text that describes what's in it ("Guests on The Library's shaded brick porch").</li></ul>
@@ -231,8 +293,8 @@
     <tr><td>Visual hierarchy</td><td>One headline and one primary button per screen. Eyebrow → H1 → lead → actions. Facts bar puts hours, address, phone, and to-go above the fold.</td></tr>
     <tr><td>Readability</td><td>Figtree at 16px with 1.6 line height, text kept near 65 characters wide. Serif reserved for Library headings only.</td></tr>
     <tr><td>Appropriate contrast</td><td>All text pairs pass WCAG AA (see Color). Amber is decorative on light backgrounds; the focus ring uses the darker amber.</td></tr>
-    <tr><td>Accessibility</td><td>Skip link, semantic landmarks, labeled fields, ARIA tabs with arrow keys, visible focus, alt text, 44px touch targets, reduced-motion support (slideshow doesn't auto-play), pause button on the slideshow.</td></tr>
-    <tr><td>Clear feedback</td><td>"Open now" status, inline field errors, step progress on the application, confirmation panels after every form, toasts for copy actions, live count when filtering the menu.</td></tr>
+    <tr><td>Accessibility</td><td>Skip link, semantic landmarks, labeled fields, ARIA tabs with arrow keys, visible focus, alt text, 44px touch targets, reduced-motion support (slideshow doesn't auto-play), pause buttons on both slideshows, hours list that opens on hover, tap, or keyboard (Esc closes it), and a text description plus walking distance for the campus map.</td></tr>
+    <tr><td>Clear feedback</td><td>"Open now" status, today's hours with the full week one hover or tap away, inline field errors, step progress on the application, confirmation panels after every form, toasts for copy actions, live count when filtering the menu.</td></tr>
     <tr><td>Familiar patterns</td><td>Top nav, hamburger menu on phones, tabs, accordions, tap-to-call, bottom action bar like most restaurant apps.</td></tr>
     <tr><td>Responsive design</td><td>Three breakpoints. Phones get the bottom call bar, single-column layout, compact cards, and an availability grid stacked by day.</td></tr>
     <tr><td>Intentional whitespace</td><td>48–64px between sections, generous card padding, and short pages. Menus use tabs and FAQs use accordions so content stays out of the way until it's needed.</td></tr>
@@ -242,9 +304,9 @@
 <section id="map" class="sg-sec">
   <h2>Site map &amp; key flows</h2>
   <div class="tree">
-    <div class="node root">GL Dining Home<small>Hero · The Library · promos · About the owners</small></div>
+    <div class="node root">GL Dining Home<small>Title · The Library photo panel · four tiles · campus map &amp; OU photos · About the owners · closing line</small></div>
     <div class="branches">
-      <div class="node lib">The Library<small>Hero · facts bar · Kitchen / Bar / Big groups · specials</small></div>
+      <div class="node lib">The Library<small>Hero with rotating photos · facts bar · Kitchen / Bar / Big groups · specials</small></div>
       <div class="node">Menus<small>Kitchen / Drinks / Specials</small></div>
       <div class="node">Careers<small>What we look for · 4-step application</small></div>
       <div class="node">Contact<small>Location · message / review form</small></div>
@@ -254,6 +316,8 @@
     <div><b>Order to-go</b><ol><li>Any page</li><li>Call button (header or bottom bar)</li><li>Phone call</li><li>Pick up and pay</li></ol></div>
     <div><b>Plan a big group</b><ol><li>Home tile or Library page</li><li>Tap to call</li><li>Staff push tables together</li></ol></div>
     <div><b>Apply for a job</b><ol><li>Home tile or Careers</li><li>Fri/Sat question first</li><li>Contact &amp; role → shifts</li><li>Review → sent to owners</li></ol></div>
+    <div><b>Leave a review</b><ol><li>Home tile or footer link</li><li>Contact form opens with "Leave a review" and stars already picked</li><li>Send → owners read it</li></ol></div>
+    <div><b>Walk over from campus</b><ol><li>Home: campus map</li><li>Follow the bold line from Bizzell Library</li><li>Or tap Walking directions</li></ol></div>
     <div><b>Check the menu for allergies</b><ol><li>View menu from Home or The Library page</li><li>Read the allergy notice</li><li>Call before visiting</li></ol></div>
   </div>
 </section>
@@ -285,14 +349,30 @@
       <li><b>Stack:</b> static HTML, one stylesheet (<code>assets/css/gl.css</code>), one script (<code>assets/js/gl.js</code>), no framework. Fonts are self-hosted in <code>assets/fonts</code>.</li>
       <li><b>Themes:</b> add <code>theme-library</code> to <code>&lt;body&gt;</code> or any wrapper. Components read <code>--brand</code>, <code>--brand-ink</code>, <code>--brand-soft</code>, and <code>--font-display</code>.</li>
       <li><b>Forms go to the owners:</b> set <code>GL_CONFIG.recipient</code> and <code>GL_CONFIG.endpoint</code> at the top of <code>gl.js</code> (Formspree, Netlify Forms, or a small mail function). Until then, forms validate and show their confirmation without sending.</li>
-      <li><b>Hours:</b> the "Open now" pill reads the <code>HOURS</code> table in <code>gl.js</code> using Norman (Central) time. Update it there if hours change.</li>
+      <li><b>Hours:</b> the "Open now" pill and every "Today …" hours list read the <code>HOURS</code> table in <code>gl.js</code> using Norman (Central) time. Update it there if hours change. Mark a spot with <code>&lt;span class="hours-pop" data-hours="library"&gt;</code>.</li>
+      <li><b>Campus map:</b> Leaflet 1.9.4 is self-hosted in <code>assets/vendor/leaflet/</code>. Aerial tiles come from Esri World Imagery (credit shown on the map). The route points are in <code>ROUTE</code> in <code>gl.js</code>.</li>
+      <li><b>This page is locked:</b> the footer's Design system link asks for the team password. The lock is a simple in-browser check that keeps casual visitors out. It isn't real security, so don't put anything private on this page.</li>
     </ul>
     <ul class="checklist">
-      <li><b>Deep links:</b> <code>menus.html#library-kitchen</code>, <code>#library-drinks</code>, <code>#library-specials</code>; <code>contact.html#message</code>.</li>
+      <li><b>Deep links:</b> <code>menus.html#library-kitchen</code>, <code>#library-drinks</code>, <code>#library-specials</code>; <code>contact.html#message</code>; <code>contact.html?topic=review#message</code> opens the form ready for a review; <code>index.html#campus</code> jumps to the map.</li>
       <li><b>No e-commerce</b>, no online ordering, no third-party reservations, per the owners.</li>
       <li><b>To confirm with owners:</b> owners' names and email, final menu items and prices, happy hour specials.</li>
     </ul>
   </div>
+</section>
+<section id="changes" class="sg-sec">
+  <h2>What changed (December 2026 owner feedback)</h2>
+  <div class="tbl-wrap"><table class="sg-table"><thead><tr><th>Change</th><th>Where</th></tr></thead><tbody>
+    <tr><td>"Daily 11am–midnight" replaced by "Today 11am–Midnight," with every day's hours on hover (laptop) or tap (phone)</td><td>Home, footer on every page, Library, Contact</td></tr>
+    <tr><td>Photo panel label is just "Bar &amp; Grill" ("Pizza · Pints" removed)</td><td>Home</td></tr>
+    <tr><td>"Est. 1920" added to The Library wordmark, styled like the sign on the building</td><td>Home</td></tr>
+    <tr><td>"Leave us a review" tile; review links open the contact form ready for a review</td><td>Home, footer, Contact</td></tr>
+    <tr><td>Page title is now "GL Dining · Norman, Oklahoma" at full heading size; "Pick a room and pull up a chair." removed</td><td>Home</td></tr>
+    <tr><td>"A Norman favorite. One local family." moved to a closing band at the bottom of the page</td><td>Home</td></tr>
+    <tr><td>Aerial campus map with a bold walking route from Bizzell Library, plus four OU photos</td><td>Home</td></tr>
+    <tr><td>Hero photo now rotates through four Library photos</td><td>The Library</td></tr>
+    <tr><td>Design system page locked behind a team password</td><td>This page</td></tr>
+  </tbody></table></div>
 </section>
 </div>
 </main>
@@ -305,11 +385,11 @@
       </div>
       <div>
         <h3 class="lib">The Library</h3>
-        <address><span>607 W Boyd St</span><span>Norman, OK 73069</span><a href="tel:+14053667465">(405) 366-7465</a><span>Daily 11am–midnight</span></address>
+        <address><span>607 W Boyd St</span><span>Norman, OK 73069</span><a href="tel:+14053667465">(405) 366-7465</a><span class="hours-pop hours-up" data-hours="library"><span class="hours-today">Today 11am–Midnight</span></span></address>
       </div>
       <div>
         <h3>Quick links</h3>
-        <ul><li><a href="menus.html">Menus</a></li><li><a href="careers.html">Careers</a></li><li><a href="index.html#owners">About the owners</a></li><li><a href="contact.html#message">Leave a review</a></li><li><a href="https://www.facebook.com/LibraryOK" target="_blank" rel="noopener">The Library on Facebook</a></li></ul>
+        <ul><li><a href="menus.html">Menus</a></li><li><a href="careers.html">Careers</a></li><li><a href="index.html#owners">About the owners</a></li><li><a href="contact.html?topic=review#message">Leave a review</a></li><li><a href="https://www.facebook.com/LibraryOK" target="_blank" rel="noopener">The Library on Facebook</a></li></ul>
       </div>
     </div>
     <div class="foot-bottom"><span>© <span data-year>2026</span> GL Dining · Norman, Oklahoma</span><span>To-go orders by phone only · No third-party delivery or reservations</span><a href="style-guide.html">Design system</a></div>
