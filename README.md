@@ -32,7 +32,7 @@ Plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages.
 - Hours live in one place, `HOURS` in `assets/js/gl.js`; every "Today …" hours dropdown on the site reads from it.
 - The design system page (`style-guide.html`) asks for the team password. It's a simple in-browser lock, not real security.
 - Two OU photos on Home (Bizzell Library, South Oval gates) load from Wikimedia Commons (CC BY-SA 4.0, Michael Barera). Keep the credit line under the campus section.
-- The Library logo is `assets/img/library-logo.svg`, our own redraw of the logo on the menus and welcome sign (lettering set in the site's IM Fell English and Figtree, converted to outlines). Regenerate it with `python3 tools/make_logo.py assets/fonts assets/img/library-logo.svg` (needs `pip install fonttools brotli shapely`).
+- The Library logo is `assets/img/library-logo.svg`, traced from a photo of the logo on the restaurant's sign (white badge, black ink). Re-trace it with `python3 tools/trace_logo.py <photo.jpg> assets/img/library-logo.svg` (needs `pip install opencv-python-headless potracer`).
 - Photos of The Library itself (`assets/img/library-*.jpg`) are the team's own December 2026 shoot, resized to 1400px with camera metadata removed.
 - Menus match the printed food and drink menus photographed in December 2026. Update `menus.html` when the printed menus change.
 
