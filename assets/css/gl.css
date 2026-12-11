@@ -875,4 +875,5 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .lib-logo-card { margin: 0; line-height: 0; }
 .lib-logo-loc { width: 220px; }
 .lib-logo-sg { width: 240px; margin-bottom: var(--s2); }
-@media (min-width: 961px) { .theme-library .r-hero .copy { padding-bottom: var(--s5); } }
+/* Library hero: clear the facts bar, which overlaps the hero by --s6 */
+.theme-library .r-hero .wrap { padding-bottom: calc(var(--s6) + var(--s5)); }
