@@ -11,6 +11,7 @@ Website for The Library, GL Dining's restaurant in Norman, Oklahoma. MIS 4013 te
 | Home | `index.html` |
 | The Library | `library.html` |
 | Menus | `menus.html` |
+| Q&A | `faq.html` |
 | Careers (job application) | `careers.html` |
 | Contact and reviews | `contact.html` |
 | Design system | `style-guide.html` |
