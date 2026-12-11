@@ -848,3 +848,16 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .hub-title h1.place-title .sep { display: none; }
   .hub-title h1.place-title .place-title-city { display: block; }
 }
+
+/* ---------- Venue photos (Dec 2026 shoot) ---------- */
+.owners-pic { margin: 0; border-radius: var(--r-md, 12px); overflow: hidden; }
+.owners-pic img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 60%; }
+.deal-award { margin: calc(var(--s5) * -1) calc(var(--s5) * -1) 0; position: relative; }
+.deal-award img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.deal-award figcaption { position: absolute; left: 10px; bottom: 10px; right: 10px; width: fit-content; max-width: calc(100% - 20px); padding: 4px 10px; border-radius: 999px; background: rgba(30, 14, 8, .82); color: #fff; font-size: .74rem; font-weight: 700; letter-spacing: .02em; }
+.loc-pic img { aspect-ratio: 16 / 7; object-position: 60% 60%; }
+.slide img[src$="library-corner-table.jpg"] { object-position: 50% 72%; }
+.deal:has(.deal-award) { overflow: hidden; }
+.hub-slides img[src$="library-porch-awning.jpg"] { object-position: 50% 62%; }
+.hub-slides img[src$="library-bar.jpg"] { object-position: 50% 55%; }
+.slide img[src$="library-deck-street.jpg"] { object-position: 50% 70%; }

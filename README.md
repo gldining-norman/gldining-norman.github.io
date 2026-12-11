@@ -31,7 +31,8 @@ Plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages.
 - Forms send through Formspree (`GL_CONFIG.endpoint` in `assets/js/gl.js`).
 - Hours live in one place, `HOURS` in `assets/js/gl.js`; every "Today …" hours dropdown on the site reads from it.
 - The design system page (`style-guide.html`) asks for the team password. It's a simple in-browser lock, not real security.
-- Three OU photos on Home load from Wikimedia Commons (CC BY-SA 4.0, Michael Barera). Keep the credit line under the campus section.
+- Two OU photos on Home (Bizzell Library, South Oval gates) load from Wikimedia Commons (CC BY-SA 4.0, Michael Barera). Keep the credit line under the campus section.
+- Photos of The Library itself (`assets/img/library-*.jpg`) are the team's own December 2026 shoot, resized to 1400px with camera metadata removed.
 - Menu items and prices are samples until the owners send the final menu.
 
 ## Team
