@@ -882,10 +882,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (min-width: 961px) { .hint.one-line { white-space: nowrap; font-size: clamp(.875rem, 1.45vw, 1rem); } }
 
 /* ---------- Q&A page ---------- */
-.qa-groups { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6) var(--s6); align-items: start; }
-.qa-group { display: grid; gap: var(--s3); }
-.qa-group h2 { font-size: var(--step-1); }
+.qa-list { max-width: 860px; }
 .qa-page .faq summary { font-weight: 600; }
 .qa-page .faq details > div p { margin: 0; }
 .qa-page .faq details > div a { color: var(--accent-ink, var(--oak)); font-weight: 600; }
-@media (max-width: 860px) { .qa-groups { grid-template-columns: 1fr; gap: var(--s5); } }
