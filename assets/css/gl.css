@@ -905,3 +905,4 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .theme-library .r-hero .btn-secondary { --btn-fg: var(--forest-ink); --btn-bd: rgba(247,235,217,.7); color: var(--forest-ink); }
 .theme-library .r-hero .pic { box-shadow: 0 8px 30px rgba(0,0,0,.35); }
 .hub-panel.theme-library .hub-slides::after { background: linear-gradient(0deg, rgba(22,34,26,.96) 0%, rgba(22,34,26,.84) 42%, rgba(22,34,26,.3) 72%, rgba(22,34,26,.04) 92%); }
+.page-band h1 { font-family: var(--font-library); font-weight: 400; letter-spacing: 0; }
