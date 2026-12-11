@@ -874,3 +874,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* Library hero: clear the facts bar, which overlaps the hero by --s6 */
 .theme-library .r-hero .wrap { padding-bottom: calc(var(--s6) + var(--s5)); }
 .slide img[src$="library-best-happy-hour.jpg"] { object-position: 50% 45%; }
+/* Careers: full-width bar photo under the application */
+.careers-banner { margin-top: var(--s6); }
+.careers-banner img { aspect-ratio: 21 / 8; object-position: 50% 55%; }
+@media (max-width: 960px) { .careers-banner img { aspect-ratio: 4 / 3; } }
