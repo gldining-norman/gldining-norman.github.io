@@ -853,7 +853,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .owners-pic { margin: 0; border-radius: var(--r-md, 12px); overflow: hidden; }
 .owners-pic img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 60%; }
 .loc-pic img { aspect-ratio: 16 / 7; object-position: 60% 60%; }
-.slide img[src$="library-corner-table.jpg"] { object-position: 50% 72%; }
+.slide img[src$="library-corner-table.jpg"] { object-position: 50% 100%; }
 .hub-slides img[src$="library-porch-awning.jpg"] { object-position: 50% 62%; }
 .hub-slides img[src$="library-bar.jpg"] { object-position: 50% 55%; }
 .slide img[src$="library-deck-street.jpg"] { object-position: 50% 70%; }
