@@ -136,8 +136,8 @@
     </div>
     <div class="stack">
       <h3>Radius &amp; elevation</h3>
-      <div class="row"><div class="shape" style="border-radius:6px">6px<br><small>inputs</small></div><div class="shape" style="border-radius:12px">12px<br><small>notices</small></div><div class="shape" style="border-radius:20px">20px<br><small>cards</small></div><div class="shape" style="border-radius:999px">pill<br><small>buttons</small></div></div>
-      <div class="shape" style="width:100%;box-shadow:var(--shadow);border-radius:20px;background:var(--card)">--shadow · cards that float over a hero (restaurant cards, facts bar, forms)</div>
+      <div class="row"><div class="shape" style="border-radius:4px">4px<br><small>inputs</small></div><div class="shape" style="border-radius:8px">8px<br><small>notices</small></div><div class="shape" style="border-radius:12px">12px<br><small>cards</small></div><div class="shape" style="border-radius:999px">pill<br><small>buttons</small></div></div>
+      <div class="shape" style="width:100%;box-shadow:var(--shadow);border-radius:12px;background:var(--card)">--shadow · cards that float over a hero (restaurant cards, facts bar, forms)</div>
       <h3>Grid &amp; breakpoints</h3>
       <ul class="checklist">
         <li>Max content width 1200px, 20px side gutters (more on notched phones).</li>
@@ -242,7 +242,7 @@
   <h3>Campus map &amp; OU photos (home)</h3>
   <div class="demo">
     <div class="campus-grid" style="grid-template-columns:1.35fr 1fr">
-      <div class="stack"><div class="shape" style="min-height:200px;display:grid;place-items:center;background:#3b4a3a;color:#fff;border-radius:20px;border:0">Aerial map (live on Home)</div><span class="walk-chip"><span>Bizzell Library to The Library · 0.5 mi · about 10 min</span></span></div>
+      <div class="stack"><div class="shape" style="min-height:200px;display:grid;place-items:center;background:#3b4a3a;color:#fff;border-radius:12px;border:0">Aerial map (live on Home)</div><span class="walk-chip"><span>Bizzell Library to The Library · 0.5 mi · about 10 min</span></span></div>
       <div class="campus-photos"><figure><img src="assets/img/ou-campus.jpg" alt="Seed Sower statue on OU's campus"><figcaption>The Seed Sower</figcaption></figure><figure style="background:var(--parchment)"></figure></div>
     </div>
     <ul class="checklist"><li>Aerial (satellite) map of campus with one bold route line: a bright amber line (<code>#F2B544</code>, 7px) over a dark oak casing (12px) so it reads on any photo.</li><li>Labels: a leather pin and IM Fell name for The Library, an amber dot for the start (Bizzell Library), and a light label for Memorial Stadium.</li><li>Map doesn't zoom on scroll and can't be dragged on phones, so the page still scrolls normally. The walk distance and a Walking directions link sit under the map in text.</li><li>Four OU photos in a 2×2 grid next to the map, each with a short caption chip. Photo credits sit in fine print under the section.</li></ul>
@@ -373,6 +373,7 @@
     <tr><td>Hero photo now rotates through four Library photos</td><td>The Library</td></tr>
     <tr><td>Design system page locked behind a team password</td><td>This page</td></tr>
     <tr><td>Big "GL Dining · Norman, Oklahoma" title removed from the top of Home (kept for screen readers)</td><td>Home</td></tr>
+    <tr><td>Sharper corners: radius 12px on cards and photos, 8px on notices, 4px on inputs (was 20 / 12 / 6)</td><td>Every page</td></tr>
     <tr><td>The Library badge logo replaces the typed "The Library" name in the photo panel, page headings and footer</td><td>Home, The Library, Menus, Contact, footer on every page</td></tr>
   </tbody></table></div>
 </section>
