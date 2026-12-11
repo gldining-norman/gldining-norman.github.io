@@ -861,3 +861,17 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .hub-slides img[src$="library-porch-awning.jpg"] { object-position: 50% 62%; }
 .hub-slides img[src$="library-bar.jpg"] { object-position: 50% 55%; }
 .slide img[src$="library-deck-street.jpg"] { object-position: 50% 70%; }
+
+/* ---------- The Library badge logo (assets/img/library-logo.svg) ---------- */
+.lib-logo { display: block; height: auto; max-width: 100%; }
+.lib-logo-foot { width: 200px; }
+.site-footer h3.lib { line-height: 0; margin-bottom: var(--s3); }
+.lib-lockup { margin: 0; line-height: 0; }
+.lib-logo-hub { width: clamp(240px, 30vw, 360px); filter: drop-shadow(0 4px 14px rgba(0,0,0,.35)); }
+.lib-logo-eyebrow { width: 210px; margin-bottom: 4px; }
+.lib-logo-hero { width: clamp(170px, 17vw, 210px); }
+.lib-logo-heading { display: flex; align-items: center; gap: .4em; flex-wrap: wrap; }
+.lib-logo-inline { display: inline-block; height: 1.9em; width: auto; }
+.lib-logo-card { margin: 0; line-height: 0; }
+.lib-logo-loc { width: 220px; }
+.lib-logo-sg { width: 240px; margin-bottom: var(--s2); }
