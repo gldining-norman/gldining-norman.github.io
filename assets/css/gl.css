@@ -885,3 +885,23 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .qa-page .faq details > div p { margin: 0; }
 .qa-page .faq details > div a { color: var(--accent-ink, var(--oak)); font-weight: 600; }
 .loc dd.copy-row { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+
+/* ---------- Forest top band (every page) ---------- */
+:root { --forest: #26382B; --forest-ink: #F7EBD9; --forest-muted: rgba(247,235,217,.8); --forest-link: #E3C88E; }
+.page-band { background: var(--forest); color: var(--forest-ink); }
+.page-band .wrap { padding-block: var(--s7); }
+.page-band h1 { color: var(--forest-ink); }
+.page-band .lead { color: var(--forest-muted); }
+.page-band a { color: var(--forest-link); }
+.page-band + .section-tight { padding-top: var(--s6); }
+/* Home: photo panel sits on the band */
+.hub { background: var(--forest); padding-block: var(--s6) var(--s4); }
+.hub .hub-controls .btn-ghost { --btn-fg: var(--forest-ink); color: var(--forest-ink); }
+.hub .hub-controls .btn-ghost:hover { background: rgba(247,235,217,.12); }
+/* The Library page hero */
+.theme-library .r-hero { background: var(--forest); border-bottom: 0; }
+.theme-library .r-hero h1 { color: var(--forest-ink); }
+.theme-library .r-hero .btn:not(.btn-secondary) { --btn-bg: var(--brass); --btn-fg: var(--oak); --btn-bd: var(--brass); }
+.theme-library .r-hero .btn-secondary { --btn-fg: var(--forest-ink); --btn-bd: rgba(247,235,217,.7); color: var(--forest-ink); }
+.theme-library .r-hero .pic { box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+.hub-panel.theme-library .hub-slides::after { background: linear-gradient(0deg, rgba(22,34,26,.96) 0%, rgba(22,34,26,.84) 42%, rgba(22,34,26,.3) 72%, rgba(22,34,26,.04) 92%); }
