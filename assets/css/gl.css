@@ -884,3 +884,4 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .qa-page .faq summary { font-weight: 600; }
 .qa-page .faq details > div p { margin: 0; }
 .qa-page .faq details > div a { color: var(--accent-ink, var(--oak)); font-weight: 600; }
+.loc dd.copy-row { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
