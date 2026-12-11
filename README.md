@@ -33,7 +33,7 @@ Plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages.
 - The design system page (`style-guide.html`) asks for the team password. It's a simple in-browser lock, not real security.
 - Two OU photos on Home (Bizzell Library, South Oval gates) load from Wikimedia Commons (CC BY-SA 4.0, Michael Barera). Keep the credit line under the campus section.
 - Photos of The Library itself (`assets/img/library-*.jpg`) are the team's own December 2026 shoot, resized to 1400px with camera metadata removed.
-- Menu items and prices are samples until the owners send the final menu.
+- Menus match the printed food and drink menus photographed in December 2026. Update `menus.html` when the printed menus change.
 
 ## Team
 
