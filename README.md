@@ -26,6 +26,8 @@ Website for The Library, GL Dining's restaurant in Norman, Oklahoma. MIS 4013 te
 
 Plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages.
 
+CSS and JS links carry a version (`gl.css?v=202612102305`). Bump it in every page whenever `gl.css`, `fonts.css` or `gl.js` changes, so browsers load the new file instead of a cached copy.
+
 ## Notes
 
 - Blu closed in late 2026, so all Blu content was removed.
