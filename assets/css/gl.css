@@ -137,7 +137,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 .main-nav a:hover { background: var(--parchment); }
 .main-nav a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--lamplight); border-radius: 0; }
-.nav-library a, .main-nav a.nav-library { font-family: var(--font-library); font-weight: 400; font-size: 1.05rem; }
 
 .header-actions { display: flex; align-items: center; gap: var(--s2); }
 .btn.menu-toggle { display: none; }
@@ -525,7 +524,6 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .mnav .top { display: flex; align-items: center; justify-content: space-between; height: 52px; }
 .mnav ul { list-style: none; padding: 0; margin: var(--s5) 0; display: grid; gap: 4px; }
 .mnav ul a { display: block; padding: 14px 4px; font-size: 1.4rem; font-weight: 700; color: var(--oak); text-decoration: none; border-bottom: 1px solid var(--line); font-family: var(--font-gl); }
-.mnav ul a.nav-library { font-family: var(--font-library); font-weight: 400; font-size: 1.6rem; }
 .mnav .calls { display: grid; gap: var(--s2); margin-top: auto; }
 
 /* ---------- Final-design additions ---------- */
