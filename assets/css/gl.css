@@ -878,3 +878,5 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .careers-banner { margin-top: var(--s6); }
 .careers-banner img { aspect-ratio: 21 / 8; object-position: 50% 55%; }
 @media (max-width: 960px) { .careers-banner img { aspect-ratio: 4 / 3; } }
+/* Careers: keep "No experience? ... We'll train you." on one line beside the form */
+@media (min-width: 961px) { .hint.one-line { white-space: nowrap; font-size: clamp(.875rem, 1.45vw, 1rem); } }
