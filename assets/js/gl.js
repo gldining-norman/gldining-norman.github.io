@@ -16,8 +16,16 @@
 
   /* ---------- Hours + open now (America/Chicago) ---------- */
   var HOURS = {
-    library: { 0: [11, 24], 1: [11, 24], 2: [11, 24], 3: [11, 24], 4: [11, 24], 5: [11, 24], 6: [11, 24] }
+    // 0 = Sunday ... 6 = Saturday. Closing after midnight counts past 24 (26 = 2am the next day).
+    library: { 0: [11, 24], 1: [11, 24], 2: [11, 24], 3: [11, 24], 4: [11, 24], 5: [11, 26], 6: [11, 26] }
   };
+  /* Closing hour if open right now (checks last night's late close first), otherwise null */
+  function openUntil(week, now) {
+    var prev = week[(now.day + 6) % 7], today = week[now.day];
+    if (prev && prev[1] > 24 && now.hour < prev[1] - 24) return prev[1];
+    if (today && now.hour >= today[0] && now.hour < today[1]) return today[1];
+    return null;
+  }
   function normanNow() {
     try {
       var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
@@ -27,12 +35,12 @@
       return { day: days[map.weekday], hour: h + parseInt(map.minute, 10) / 60 };
     } catch (e) { var d = new Date(); return { day: d.getDay(), hour: d.getHours() + d.getMinutes() / 60 }; }
   }
-  function fmt(h) { if (h === 24) return "midnight"; var ap = h >= 12 ? "pm" : "am"; var hh = h % 12 || 12; return hh + ap; }
+  function fmt(h) { h = h > 24 ? h - 24 : h; if (h === 24) return "midnight"; var ap = h >= 12 ? "pm" : "am"; var hh = h % 12 || 12; return hh + ap; }
   $$("[data-status]").forEach(function (el) {
     var key = el.getAttribute("data-status"); if (!HOURS[key]) return; var now = normanNow(); var today = HOURS[key][now.day];
-    var open = now.hour >= today[0] && now.hour < today[1];
+    var until = openUntil(HOURS[key], now), open = until !== null;
     el.classList.add(open ? "open" : "closed");
-    if (open) { el.textContent = "Open now · until " + fmt(today[1]); }
+    if (open) { el.textContent = "Open now · until " + fmt(until); }
     else {
       var opensAt = now.hour < today[0] ? today[0] : HOURS[key][(now.day + 1) % 7][0];
       el.textContent = "Closed · opens " + fmt(opensAt) + (now.hour < today[0] ? " today" : " tomorrow");
@@ -41,7 +49,7 @@
   /* "Today 11am–Midnight" with the full week on hover (laptop) or tap (phone).
      Markup: <span class="hours-pop [hours-up]" data-hours="library" [data-hours-style="pill"]></span> */
   var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  function fmtCap(h) { if (h === 24 || h === 0) return "Midnight"; if (h === 12) return "Noon"; var ap = h >= 12 ? "pm" : "am"; return (h % 12 || 12) + ap; }
+  function fmtCap(h) { h = h > 24 ? h - 24 : h; if (h === 24 || h === 0) return "Midnight"; if (h === 12) return "Noon"; var ap = h >= 12 ? "pm" : "am"; return (h % 12 || 12) + ap; }
   function rangeText(r) { return r ? fmtCap(r[0]) + "–" + fmtCap(r[1]) : "Closed"; }
   var chevron = '<svg class="ico hours-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   var openPops = [];
@@ -49,7 +57,7 @@
   $$("[data-hours]").forEach(function (pop, idx) {
     var key = pop.getAttribute("data-hours"), week = HOURS[key]; if (!week) return;
     var now = normanNow(), today = week[now.day];
-    var open = today && now.hour >= today[0] && now.hour < today[1];
+    var open = openUntil(week, now) !== null;
     var pill = pop.getAttribute("data-hours-style") === "pill";
     var id = "hours-list-" + idx;
     var rows = "";
